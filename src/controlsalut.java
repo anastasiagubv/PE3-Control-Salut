@@ -1,7 +1,12 @@
+import java.time.Year;
 import java.util.Scanner;
+import java.time.Year;
+import java.text.DecimalFormat;
+
 public class controlsalut {
     public static void main(String[] args) {
     Scanner data = new Scanner(System.in);
+    DecimalFormat dFormat = new DecimalFormat("#.##");
 
     // Declara Variables
     char answer;
@@ -12,11 +17,13 @@ public class controlsalut {
     boolean validAge;
     double weight = 0;
     boolean validWeight;
+    String heightInput;
     double height = 0;
     boolean validHeight;
     char modify;
     double calcImc;
     String imcCategory;
+    boolean enterData = false;
     
     while (program){
     
@@ -91,7 +98,8 @@ public class controlsalut {
         while (!validHeight) {
         try{
             System.out.println("Introdueixi la seva alçada en m: ");
-            height = data.nextDouble();
+            heightInput = data.nextLine().replace(',','.');
+            height = Double.parseDouble(heightInput);
             if (height < 0.5 || height > 2.5) {
                 throw new IllegalArgumentException("Error. L'alaçada ha de ser entre 0.5 m i 2.5 m");
             }
@@ -103,8 +111,14 @@ public class controlsalut {
             System.out.println(e.getMessage());
             }
         }
+        
+    enterData = true;    
     break;
         case 'b':
+        if (!enterData) {
+            System.out.println("Error. Primer has d'introduir dades.");
+            break;
+        }
         System.out.println("\nHas triat l'opció de modificar dades.");
 
         // Menu modificació de dades
@@ -175,6 +189,7 @@ public class controlsalut {
                         System.out.println(e.getMessage());
                     }
                 }
+
             case 'd':
 
                 // Modificar: Altura
@@ -183,7 +198,8 @@ public class controlsalut {
                 while (!validHeight) {
                 try{
                     System.out.println("Introdueixi la seva alçada en m: ");
-                    height = data.nextDouble();
+                    heightInput = data.nextLine().replace(',','.');
+                    height = Double.parseDouble(heightInput);
                     if (height < 0.5 || height > 2.5) {
                         throw new IllegalArgumentException("Error. L'alaçada ha de ser entre 0.5 m i 2.5 m");
                     }
@@ -198,7 +214,12 @@ public class controlsalut {
             }
 
     break;
+
         case 'c':
+        if (!enterData) {
+            System.out.println("Error. Primer has d'introduir dades.");
+            break;
+        }
         System.out.println("Has triat l'opció de visualitzar dades.");
 
         // Càlcul IMC
@@ -215,7 +236,25 @@ public class controlsalut {
         }
 
         // Càlcul freqüència cardíaca
-        
+        int fcMax = 220 - age;
+        int min = (int) Math.round(fcMax * 0.5);
+        int max = (int) Math.round(fcMax * 0.85);
+
+        // Aigua recomenada
+        double  water = (weight * 35) / 1000;
+
+        // Any neixement
+        int actualYear = Year.now().getValue();
+        int birthDate = actualYear - age;
+
+        // Imprimir dades
+        System.out.println("Hola " + name + "!");
+        System.out.println("Edat: " + age + " anys | Pes: " + dFormat.format(weight) + "kg | Alçada: " + dFormat.format(height) + "m ");
+        System.out.println("IMC: " + dFormat.format(calcImc) + "(" + imcCategory  + ")");
+        System.out.println("FC màxima estimada: " + fcMax + " bpm");
+        System.out.println("Zona FC objectiu: " + min + " - " + max + " bpm");
+        System.out.println("Aigua recomenada: " + dFormat.format(water) + " L/dia");
+        System.out.println("Any de neixement aproximat: " + birthDate);
 
     break;
         case 'd':
