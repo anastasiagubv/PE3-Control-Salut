@@ -1,6 +1,5 @@
 import java.time.Year;
 import java.util.Scanner;
-import java.time.Year;
 import java.text.DecimalFormat;
 
 public class controlsalut {
@@ -26,8 +25,8 @@ public class controlsalut {
     boolean enterData = false;
     
     while (program){
-    
-    // Menu
+
+    // --MENU--
     System.out.println("\n--Menu--");
     System.out.println("-Control De Salut-");
     System.out.println("a) Introdueix Dades");
@@ -40,76 +39,85 @@ public class controlsalut {
     // Opcions
     switch (answer) {
         case 'a':
+        
         System.out.println("\nHas triat l'opció d'introduir dades.");
 
         // Dada 1: Nom Complet
         validName = false;    
         while (!validName) {
-        try {
-            System.out.println("Introdueixi el seu nom complet: ");
-            name = data.nextLine();
-            if (name.isEmpty()) {
-                throw new NullPointerException("Error. El nom complet no pot ser buit.");
-            }
-            validName = true;
-            System.out.println("Nom complet introduit corectament.");
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            try {
+                System.out.println("Introdueixi el seu nom complet: ");
+                name = data.nextLine();
+                if (name.isEmpty()) {
+                    throw new NullPointerException("Error. El nom complet no pot ser buit.");
+                }
+                validName = true;
+                System.out.println("Nom complet introduit corectament.");
+
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
         }
 
         // Dada 2: Edat
         validAge = false;
         while (!validAge) {
-        try {
-            System.out.println("Introdueixi la seva Edat: ");
-            age = data.nextInt();
-            if (age <= 0 || age > 120) {
-                throw new IllegalArgumentException("Error. El nùmero de l'edat no pot ser negatiu ni més gran que 120.");
-            }
-            validAge = true;
-            } catch (NumberFormatException e) {
-                System.out.println("Error. El format de l'edat a de ser nummèric.");
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            try {
+                System.out.println("Introdueixi la seva Edat: ");
+                age = data.nextInt();
+                if (age <= 0 || age > 120) {
+                    throw new IllegalArgumentException("Error. El nùmero de l'edat no pot ser negatiu ni més gran que 120.");
+                }
+                validAge = true;
+                System.out.println("Edat introduida correctament. ");
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Error. El format de l'edat a de ser nummèric.");
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
         }
 
         // Dada 3: Pes en Kg
         validWeight = false;
         while (!validWeight) {
-        try {
-            System.out.println("Introdueixi el seu pes en kg: ");
-            weight = data.nextDouble();
-            if (weight <= 0 || weight > 400) {
-                throw new IllegalArgumentException("Error: El pes ha de ser un decimal positiu i més petit que 400.");
-            }
-            validWeight = true;
-            System.out.println("Edat introduida correcetament.");
-            } catch (NumberFormatException e) {
-                System.out.println("Error: El format numèric es invàlid");
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            try {
+                System.out.println("Introdueixi el seu pes en kg: ");
+                weight = data.nextDouble();
+                if (weight <= 0 || weight > 400) {
+                    throw new IllegalArgumentException("Error: El pes ha de ser un decimal positiu i més petit que 400.");
+                }
+                validWeight = true;
+                System.out.println("Pes introduit correctament. ");
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Error: El format numèric es invàlid");
+                } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                }
         }
 
         // Dada 4: Alçada en m
         validHeight = false;
         while (!validHeight) {
-        try{
-            System.out.println("Introdueixi la seva alçada en m: ");
-            heightInput = data.nextLine().replace(',','.');
-            height = Double.parseDouble(heightInput);
-            if (height < 0.5 || height > 2.5) {
-                throw new IllegalArgumentException("Error. L'alaçada ha de ser entre 0.5 m i 2.5 m");
-            }
-            validHeight = true;
-                System.out.println("L'alçada s'ha introduit correctament");
-            } catch (NumberFormatException e) {
-            System.out.println("Error. El fomrat nùmeric es invàlid");
-            } catch (Exception e) {
-            System.out.println(e.getMessage());
-            }
+            try{
+
+                data.nextLine(); // Per evitar que no es menji la linea
+
+                System.out.println("Introdueixi la seva alçada en m: ");
+                heightInput = data.nextLine().replace(',','.');
+                height = Double.parseDouble(heightInput);
+                    if (height < 0.5 || height > 2.5) {
+                        throw new IllegalArgumentException("Error. L'alaçada ha de ser entre 0.5 m i 2.5 m");
+                    }
+                    validHeight = true;
+                    System.out.println("L'alçada s'ha introduit correctament");
+
+                    } catch (NumberFormatException e) {
+                    System.out.println("Error. El fomrat nùmeric es invàlid");
+                    } catch (Exception e) {
+                    System.out.println(e.getMessage());
+                    }
         }
         
     enterData = true;    
@@ -142,8 +150,10 @@ public class controlsalut {
                     if (name.isEmpty()) {
                         throw new NullPointerException("Error. El nom complet no pot ser buit.");
                     }
+
                     validName = true;
                     System.out.println("Nom complet introduit corectament.");
+
                     } catch (Exception e) {
                         System.out.println(e.getMessage());
                     }
@@ -161,7 +171,10 @@ public class controlsalut {
                     if (age <= 0 || age > 120) {
                         throw new IllegalArgumentException("Error. El nùmero de l'edat no pot ser negatiu ni més gran que 120.");
                     }
+
                     validAge = true;
+                    System.out.println("Edat introduida correctament.");
+
                     } catch (NumberFormatException e) {
                         System.out.println("Error. El format de l'edat a de ser nummèric.");
                     } catch (Exception e) {
@@ -181,8 +194,10 @@ public class controlsalut {
                     if (weight <= 0 || weight > 400) {
                         throw new IllegalArgumentException("Error: El pes ha de ser un decimal positiu i més petit que 400.");
                     }
+
                     validWeight = true;
-                    System.out.println("Edat introduida correcetament.");
+                    System.out.println("Pes introduit correctament. ");
+
                     } catch (NumberFormatException e) {
                         System.out.println("Error: El format numèric es invàlid");
                     } catch (Exception e) {
@@ -197,14 +212,17 @@ public class controlsalut {
                 validHeight = false;
                 while (!validHeight) {
                 try{
+                    data.nextLine(); // Es menja la linea
                     System.out.println("Introdueixi la seva alçada en m: ");
                     heightInput = data.nextLine().replace(',','.');
                     height = Double.parseDouble(heightInput);
                     if (height < 0.5 || height > 2.5) {
                         throw new IllegalArgumentException("Error. L'alaçada ha de ser entre 0.5 m i 2.5 m");
                     }
+
                     validHeight = true;
-                        System.out.println("L'alçada s'ha introduit correctament");
+                    System.out.println("L'alçada s'ha introduit correctament");
+
                     } catch (NumberFormatException e) {
                     System.out.println("Error. El fomrat nùmeric es invàlid");
                     } catch (Exception e) {
@@ -220,6 +238,7 @@ public class controlsalut {
             System.out.println("Error. Primer has d'introduir dades.");
             break;
         }
+
         System.out.println("Has triat l'opció de visualitzar dades.");
 
         // Càlcul IMC
@@ -263,10 +282,9 @@ public class controlsalut {
     default:
         System.out.println("Operació no vàlida. Si us plau trieu una opció.");
     }
-
-
-
     }
+
     data.close();
+    
 }
 }
